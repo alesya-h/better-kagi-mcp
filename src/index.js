@@ -23,6 +23,12 @@ const LENS_TO_API = {
   programming: 3,
   news_360: 4,
   small_web: 5,
+  cyber_security: 6,
+  fediverse_forums: 7,
+  jobs: 8,
+  usenet_archive: 9,
+  kagi_documentation: 10,
+  recipes: 11,
 };
 
 const ORDER_BY_TO_API = {
@@ -46,7 +52,20 @@ const dateSchema = z
 const searchQuerySchema = z.object({
   q: z.string().min(1).describe("Search query string, including Kagi query syntax like quotes, OR, site:, and -term."),
   lens: z
-    .enum(["academic", "forums", "pdfs", "programming", "news_360", "small_web"])
+    .enum([
+      "academic",
+      "forums",
+      "pdfs",
+      "programming",
+      "news_360",
+      "small_web",
+      "cyber_security",
+      "fediverse_forums",
+      "jobs",
+      "usenet_archive",
+      "kagi_documentation",
+      "recipes",
+    ])
     .optional()
     .describe("Optional search lens."),
   region: z

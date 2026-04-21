@@ -61,7 +61,7 @@ KAGI_API_KEY=your_key_here node ./src/index.js --http --host 0.0.0.0 --port 8000
 ### Search field notes
 
 - `q`: query string, including Kagi query operators like `OR`, quotes, `site:`, `intitle:`, and `-term`
-- `lens`: one of `academic`, `forums`, `pdfs`, `programming`, `news_360`, `small_web`
+- `lens`: one of `academic`, `forums`, `pdfs`, `programming`, `news_360`, `small_web`, `cyber_security`, `fediverse_forums`, `jobs`, `usenet_archive`, `kagi_documentation`, `recipes`
 - `region`: country code string such as `jp`, or `false` to explicitly disable region filtering
 - `order_by`: one of `relevance`, `recency`, `website`, `ad_trackers`
 - `order`: `asc` or `desc`
