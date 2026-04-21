@@ -84,7 +84,12 @@ const searchQuerySchema = z.object({
     .enum(["24h", "week", "month", "year"])
     .optional()
     .describe("Optional relative date range shortcut."),
-  page: z.number().int().min(1).optional().describe("Optional 1-based results page number."),
+  page: z
+    .number()
+    .int()
+    .min(0)
+    .optional()
+    .describe("Optional raw Kagi page selector. Omitted, 0, and 1 may be the same or may differ. Only pass page when you intend to explore multiple pages of results."),
   from_date: dateSchema.optional().describe("Optional lower date bound in YYYY-MM-DD format."),
   to_date: dateSchema.optional().describe("Optional upper date bound in YYYY-MM-DD format."),
   verbatim: z.boolean().optional().describe("Whether to use verbatim search matching."),
@@ -157,7 +162,7 @@ function buildSearchParams(query) {
     params.dr = DATE_RANGE_TO_API[query.date_range];
   }
 
-  if (query.page) {
+  if (query.page !== undefined) {
     params.batch = query.page;
   }
 

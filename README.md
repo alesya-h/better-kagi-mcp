@@ -66,7 +66,7 @@ KAGI_API_KEY=your_key_here node ./src/index.js --http --host 0.0.0.0 --port 8000
 - `order_by`: one of `relevance`, `recency`, `website`, `ad_trackers`
 - `order`: `asc` or `desc`
 - `date_range`: one of `24h`, `week`, `month`, `year`
-- `page`: 1-based positive integer page number
+- `page`: non-negative page selector passed through to Kagi. Omitted, `0`, and `1` might be the same or might differ. Only pass `page` if you plan to explore multiple pages, and be prepared to experiment with adjacent values.
 - `from_date` and `to_date`: `YYYY-MM-DD`
 - `verbatim`: boolean
 
