@@ -1,0 +1,22 @@
+{
+  "name": "kagimcp-node",
+  "version": "0.1.0",
+  "description": "Node.js Kagi MCP server",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "kagimcp-node": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node ./src/index.js",
+    "check": "node --check ./src/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.1",
+    "express": "^5.1.0",
+    "zod": "^3.25.76"
+  }
+}

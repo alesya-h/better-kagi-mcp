@@ -1,0 +1,99 @@
+# Kagi MCP server for Node.js
+
+Node.js 22+ MCP server for Kagi search and summarization.
+
+## Features
+
+- `kagi_search_fetch`: structured Kagi search requests with per-query filters
+- `kagi_summarizer`: URL summarization using the Kagi Summarizer API
+- stdio transport by default
+- optional streamable HTTP transport with `--http`
+
+## Requirements
+
+- Node.js 22+
+- `KAGI_API_KEY` set in the environment
+- Search API access enabled on your Kagi account
+
+## Install
+
+```bash
+npm install
+```
+
+## Run
+
+### stdio
+
+```bash
+KAGI_API_KEY=your_key_here node ./src/index.js
+```
+
+### streamable HTTP
+
+```bash
+KAGI_API_KEY=your_key_here node ./src/index.js --http --host 0.0.0.0 --port 8000
+```
+
+## Search tool schema
+
+`kagi_search_fetch` accepts:
+
+```json
+{
+  "queries": [
+    {
+      "q": "site:wikipedia.org test",
+      "lens": "academic",
+      "region": "jp",
+      "order_by": "recency",
+      "order": "desc",
+      "date_range": "24h",
+      "from_date": "2025-10-28",
+      "to_date": "2025-10-30",
+      "personalized": false,
+      "verbatim": true
+    }
+  ]
+}
+```
+
+### Search field notes
+
+- `q`: query string, including Kagi query operators like `OR`, quotes, `site:`, `intitle:`, and `-term`
+- `lens`: one of `academic`, `forums`, `pdfs`, `programming`, `news_360`, `small_web`
+- `region`: country code string such as `jp`, or `false` to explicitly disable region filtering
+- `order_by`: one of `relevance`, `recency`, `website`, `ad_trackers`
+- `order`: `asc` or `desc`
+- `date_range`: one of `24h`, `week`, `month`, `year`
+- `from_date` and `to_date`: `YYYY-MM-DD`
+- `personalized`: boolean
+- `verbatim`: boolean
+
+## Summarizer configuration
+
+The summarizer uses `KAGI_SUMMARIZER_ENGINE` if present. Supported values:
+
+- `cecil`
+- `agnes`
+- `daphne`
+- `muriel`
+
+Default is `cecil`.
+
+## Example MCP config
+
+```json
+{
+  "mcpServers": {
+    "kagi-node": {
+      "command": "node",
+      "args": ["/absolute/path/to/kagimcp-node/src/index.js"],
+      "env": {
+        "KAGI_API_KEY": "YOUR_API_KEY_HERE",
+        "KAGI_SUMMARIZER_ENGINE": "cecil"
+      }
+    }
+  }
+}
+```
