@@ -1,18 +1,25 @@
 {
   "name": "kagimcp-node",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Node.js Kagi MCP server",
+  "author": "Alesya Huzik",
   "type": "module",
-  "private": true,
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "bin": {
-    "kagimcp-node": "./src/index.js"
+    "kagimcp-node": "src/index.js"
   },
   "scripts": {
     "start": "node ./src/index.js",
-    "check": "node --check ./src/index.js"
+    "check": "node --check ./src/index.js",
+    "prepublishOnly": "npm run check"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.18.1",
