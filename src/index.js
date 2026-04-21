@@ -256,8 +256,8 @@ function textResult(result) {
 
 function createServer() {
   const server = new McpServer({
-    name: "kagimcp-node",
-    version: "0.1.0",
+    name: "better-kagi-mcp",
+    version: "1.0.0",
   });
 
   server.registerTool(
@@ -403,7 +403,7 @@ async function startHttpServer({ host, port }) {
     if (error) {
       throw error;
     }
-    console.error(`Kagi MCP Node server listening on http://${host}:${port}/mcp`);
+    console.error(`better-kagi-mcp listening on http://${host}:${port}/mcp`);
   });
 
   const shutdown = async () => {

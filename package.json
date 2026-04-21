@@ -1,5 +1,5 @@
 {
-  "name": "kagimcp-node",
+  "name": "better-kagi-mcp",
   "version": "1.0.0",
   "description": "Node.js Kagi MCP server",
   "author": "Alesya Huzik",
@@ -14,7 +14,7 @@
     "LICENSE"
   ],
   "bin": {
-    "kagimcp-node": "src/index.js"
+    "better-kagi-mcp": "src/index.js"
   },
   "scripts": {
     "start": "node ./src/index.js",

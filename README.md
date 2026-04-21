@@ -1,4 +1,4 @@
-# Kagi MCP server for Node.js
+# better-kagi-mcp
 
 Node.js 22+ MCP server for Kagi search and summarization.
 
@@ -89,7 +89,7 @@ Tool calls can pass `engine` directly. If omitted, the default is `muriel`.
 ```json
 {
   "mcpServers": {
-    "kagi-node": {
+    "better-kagi-mcp": {
       "command": "node",
       "args": ["/absolute/path/to/kagimcp-node/src/index.js"],
       "env": {
