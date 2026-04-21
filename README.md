@@ -18,7 +18,7 @@ Node.js 22+ MCP server for Kagi search and summarization.
 ## Install
 
 ```bash
-npm install
+npx better-kagi-mcp
 ```
 
 ## Run
@@ -26,13 +26,13 @@ npm install
 ### stdio
 
 ```bash
-KAGI_API_KEY=your_key_here node ./src/index.js
+KAGI_API_KEY=your_key_here npx better-kagi-mcp
 ```
 
 ### streamable HTTP
 
 ```bash
-KAGI_API_KEY=your_key_here node ./src/index.js --http --host 0.0.0.0 --port 8000
+KAGI_API_KEY=your_key_here npx better-kagi-mcp --http --host 0.0.0.0 --port 8000
 ```
 
 ## Search tool schema
@@ -90,8 +90,8 @@ Tool calls can pass `engine` directly. If omitted, the default is `muriel`.
 {
   "mcpServers": {
     "better-kagi-mcp": {
-      "command": "node",
-      "args": ["/absolute/path/to/kagimcp-node/src/index.js"],
+      "command": "npx",
+      "args": ["better-kagi-mcp"],
       "env": {
         "KAGI_API_KEY": "YOUR_API_KEY_HERE"
       }
