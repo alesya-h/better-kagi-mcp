@@ -87,10 +87,6 @@ const searchQuerySchema = z.object({
   page: z.number().int().min(1).optional().describe("Optional 1-based results page number."),
   from_date: dateSchema.optional().describe("Optional lower date bound in YYYY-MM-DD format."),
   to_date: dateSchema.optional().describe("Optional upper date bound in YYYY-MM-DD format."),
-  personalized: z
-    .boolean()
-    .optional()
-    .describe("Whether to apply Kagi personalization for this query."),
   verbatim: z.boolean().optional().describe("Whether to use verbatim search matching."),
 }).strict();
 
@@ -171,10 +167,6 @@ function buildSearchParams(query) {
 
   if (query.to_date) {
     params.to_date = query.to_date;
-  }
-
-  if (query.personalized !== undefined) {
-    params.personalized = query.personalized ? 1 : 0;
   }
 
   if (query.verbatim !== undefined) {
