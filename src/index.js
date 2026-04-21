@@ -84,6 +84,7 @@ const searchQuerySchema = z.object({
     .enum(["24h", "week", "month", "year"])
     .optional()
     .describe("Optional relative date range shortcut."),
+  page: z.number().int().min(1).optional().describe("Optional 1-based results page number."),
   from_date: dateSchema.optional().describe("Optional lower date bound in YYYY-MM-DD format."),
   to_date: dateSchema.optional().describe("Optional upper date bound in YYYY-MM-DD format."),
   personalized: z
@@ -158,6 +159,10 @@ function buildSearchParams(query) {
 
   if (query.date_range) {
     params.dr = DATE_RANGE_TO_API[query.date_range];
+  }
+
+  if (query.page) {
+    params.batch = query.page;
   }
 
   if (query.from_date) {

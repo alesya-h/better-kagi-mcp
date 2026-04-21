@@ -49,6 +49,7 @@ KAGI_API_KEY=your_key_here node ./src/index.js --http --host 0.0.0.0 --port 8000
       "order_by": "recency",
       "order": "desc",
       "date_range": "24h",
+      "page": 2,
       "from_date": "2025-10-28",
       "to_date": "2025-10-30",
       "personalized": false,
@@ -66,6 +67,7 @@ KAGI_API_KEY=your_key_here node ./src/index.js --http --host 0.0.0.0 --port 8000
 - `order_by`: one of `relevance`, `recency`, `website`, `ad_trackers`
 - `order`: `asc` or `desc`
 - `date_range`: one of `24h`, `week`, `month`, `year`
+- `page`: 1-based positive integer page number
 - `from_date` and `to_date`: `YYYY-MM-DD`
 - `personalized`: boolean
 - `verbatim`: boolean
