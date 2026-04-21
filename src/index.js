@@ -14,7 +14,7 @@ const API_VERSION = "v0";
 const BASE_URL = `https://kagi.com/api/${API_VERSION}`;
 const SEARCH_TIMEOUT_MS = 10_000;
 const SUMMARIZER_TIMEOUT_MS = 60_000;
-const VALID_SUMMARIZER_ENGINES = new Set(["cecil", "agnes", "daphne", "muriel"]);
+const SUMMARIZER_ENGINES = ["cecil", "agnes", "muriel"];
 
 const LENS_TO_API = {
   academic: 0,
@@ -102,17 +102,6 @@ function getApiKey() {
   }
 
   return apiKey;
-}
-
-function getSummarizerEngine() {
-  const engine = process.env.KAGI_SUMMARIZER_ENGINE ?? "cecil";
-  if (!VALID_SUMMARIZER_ENGINES.has(engine)) {
-    throw new Error(
-      `Summarizer configured incorrectly, invalid summarization engine set: ${engine}. Must be one of: ${Array.from(VALID_SUMMARIZER_ENGINES).join(", ")}`,
-    );
-  }
-
-  return engine;
 }
 
 async function fetchKagiJson(path, params, timeoutMs = SEARCH_TIMEOUT_MS) {
@@ -237,12 +226,12 @@ async function runSearch(queries) {
   return formatSearchResults(queries, responses);
 }
 
-async function runSummarizer({ url, summary_type, target_language }) {
+async function runSummarizer({ url, engine, summary_type, target_language }) {
   const response = await fetchKagiJson(
     "/summarize",
     {
       url,
-      engine: getSummarizerEngine(),
+      engine,
       summary_type,
       target_language,
     },
@@ -309,6 +298,10 @@ function createServer() {
         "Summarize content from a URL using the Kagi Summarizer API. The summarizer can summarize webpages, videos, audio, and other supported documents.",
       inputSchema: {
         url: z.string().url().describe("A URL to a document to summarize."),
+        engine: z
+          .enum(SUMMARIZER_ENGINES)
+          .default("muriel")
+          .describe("Summarization engine. Use cecil for fast friendly summaries, agnes for formal technical summaries, or muriel for highest quality summaries."),
         summary_type: z
           .enum(["summary", "takeaway"])
           .default("summary")
@@ -324,12 +317,12 @@ function createServer() {
         result: z.string(),
       },
     },
-    async ({ url, summary_type = "summary", target_language }) => {
+    async ({ url, engine = "muriel", summary_type = "summary", target_language }) => {
       if (!url) {
         throw new Error("Summarizer called with no URL.");
       }
 
-      const result = await runSummarizer({ url, summary_type, target_language });
+      const result = await runSummarizer({ url, engine, summary_type, target_language });
       return textResult(result);
     },
   );

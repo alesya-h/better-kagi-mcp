@@ -70,16 +70,19 @@ KAGI_API_KEY=your_key_here node ./src/index.js --http --host 0.0.0.0 --port 8000
 - `personalized`: boolean
 - `verbatim`: boolean
 
-## Summarizer configuration
+## Summarizer engines
 
-The summarizer uses `KAGI_SUMMARIZER_ENGINE` if present. Supported values:
+Supported values:
 
 - `cecil`
 - `agnes`
-- `daphne`
 - `muriel`
 
-Default is `cecil`.
+Tool calls can pass `engine` directly. If omitted, the default is `muriel`.
+
+- `cecil`: friendly, descriptive, fast summary
+- `agnes`: formal, technical, analytical summary
+- `muriel`: best-in-class summary using Kagi's enterprise-grade model
 
 ## Example MCP config
 
@@ -90,8 +93,7 @@ Default is `cecil`.
       "command": "node",
       "args": ["/absolute/path/to/kagimcp-node/src/index.js"],
       "env": {
-        "KAGI_API_KEY": "YOUR_API_KEY_HERE",
-        "KAGI_SUMMARIZER_ENGINE": "cecil"
+        "KAGI_API_KEY": "YOUR_API_KEY_HERE"
       }
     }
   }
